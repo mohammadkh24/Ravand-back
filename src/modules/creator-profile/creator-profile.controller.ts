@@ -1,34 +1,62 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Patch,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Request } from 'express';
+
+import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
 import { CreatorProfileService } from './creator-profile.service';
 import { CreateCreatorProfileDto } from './dto/create-creator-profile.dto';
 import { UpdateCreatorProfileDto } from './dto/update-creator-profile.dto';
 
+interface AuthenticatedRequest extends Request {
+  user: {
+    id: string;
+    email: string;
+  };
+}
+
+@ApiTags('Creator Profile')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
 @Controller('creator-profile')
 export class CreatorProfileController {
   constructor(private readonly creatorProfileService: CreatorProfileService) {}
 
-  // @Post()
-  // create(@Body() createCreatorProfileDto: CreateCreatorProfileDto) {
-  //   return this.creatorProfileService.create(createCreatorProfileDto);
-  // }
+  @Post()
+  @ApiOperation({ summary: 'Create creator profile' })
+  create(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: CreateCreatorProfileDto,
+  ) {
+    return this.creatorProfileService.create(req.user.id, dto);
+  }
 
-  // @Get()
-  // findAll() {
-  //   return this.creatorProfileService.findAll();
-  // }
+  @Get()
+  @ApiOperation({ summary: 'Get authenticated user creator profile' })
+  findOne(@Req() req: AuthenticatedRequest) {
+    return this.creatorProfileService.findOne(req.user.id);
+  }
 
-  // @Get(':id')
-  // findOne(@Param('id') id: string) {
-  //   return this.creatorProfileService.findOne(+id);
-  // }
+  @Patch()
+  @ApiOperation({ summary: 'Update creator profile' })
+  update(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: UpdateCreatorProfileDto,
+  ) {
+    return this.creatorProfileService.update(req.user.id, dto);
+  }
 
-  // @Patch(':id')
-  // update(@Param('id') id: string, @Body() updateCreatorProfileDto: UpdateCreatorProfileDto) {
-  //   return this.creatorProfileService.update(+id, updateCreatorProfileDto);
-  // }
-
-  // @Delete(':id')
-  // remove(@Param('id') id: string) {
-  //   return this.creatorProfileService.remove(+id);
-  // }
+  @Delete()
+  @ApiOperation({ summary: 'Delete creator profile' })
+  remove(@Req() req: AuthenticatedRequest) {
+    return this.creatorProfileService.remove(req.user.id);
+  }
 }
