@@ -14,3 +14,11 @@ export enum creatorProfileMessages {
   CREATOR_PROFILE_NOT_FOUND = 'پروفایل تولیدکننده محتوا یافت نشد.',
   CREATOR_PROFILE_ALREADY_EXISTS = 'برای این کاربر قبلاً پروفایل ایجاد شده است.',
 }
+
+export enum AuthMessages {
+  REGISTER_SUCCESS = 'ثبت‌نام با موفقیت انجام شد.',
+  LOGIN_SUCCESS = 'با موفقیت وارد شدید.',
+  INVALID_CREDENTIALS = 'ایمیل یا رمز عبور اشتباه است.',
+  EMAIL_ALREADY_EXISTS = 'این ایمیل قبلاً ثبت شده است.',
+  UNAUTHORIZED = 'برای دسترسی به این بخش ابتدا وارد شوید.',
+}

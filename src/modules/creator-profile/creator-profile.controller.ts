@@ -7,28 +7,28 @@ import { UpdateCreatorProfileDto } from './dto/update-creator-profile.dto';
 export class CreatorProfileController {
   constructor(private readonly creatorProfileService: CreatorProfileService) {}
 
-  @Post()
-  create(@Body() createCreatorProfileDto: CreateCreatorProfileDto) {
-    return this.creatorProfileService.create(createCreatorProfileDto);
-  }
+  // @Post()
+  // create(@Body() createCreatorProfileDto: CreateCreatorProfileDto) {
+  //   return this.creatorProfileService.create(createCreatorProfileDto);
+  // }
 
-  @Get()
-  findAll() {
-    return this.creatorProfileService.findAll();
-  }
+  // @Get()
+  // findAll() {
+  //   return this.creatorProfileService.findAll();
+  // }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.creatorProfileService.findOne(+id);
-  }
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return this.creatorProfileService.findOne(+id);
+  // }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCreatorProfileDto: UpdateCreatorProfileDto) {
-    return this.creatorProfileService.update(+id, updateCreatorProfileDto);
-  }
+  // @Patch(':id')
+  // update(@Param('id') id: string, @Body() updateCreatorProfileDto: UpdateCreatorProfileDto) {
+  //   return this.creatorProfileService.update(+id, updateCreatorProfileDto);
+  // }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.creatorProfileService.remove(+id);
-  }
+  // @Delete(':id')
+  // remove(@Param('id') id: string) {
+  //   return this.creatorProfileService.remove(+id);
+  // }
 }
