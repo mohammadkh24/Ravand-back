@@ -19,7 +19,7 @@ import {
 
 import { UserService } from './user.service';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { Messages } from 'src/common/enums/messages.enum';
+import { UserMessages } from 'src/common/enums/messages.enum';
 
 @ApiTags('User')
 @Controller('user')
@@ -30,7 +30,7 @@ export class UserController {
   @ApiOperation({ summary: 'Get all users' })
   @ApiQuery({ name: 'page', required: false, example: 1 })
   @ApiQuery({ name: 'limit', required: false, example: 10 })
-  @ApiResponse({ status: 200, description: Messages.USER_FOUND })
+  @ApiResponse({ status: 200, description: UserMessages.USER_FOUND })
   findAll(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
@@ -41,8 +41,8 @@ export class UserController {
   @Get(':id')
   @ApiOperation({ summary: 'Get user by ID' })
   @ApiParam({ name: 'id', format: 'uuid' })
-  @ApiResponse({ status: 200, description: Messages.USER_FOUND })
-  @ApiResponse({ status: 404, description: Messages.USER_NOT_FOUND })
+  @ApiResponse({ status: 200, description: UserMessages.USER_FOUND })
+  @ApiResponse({ status: 404, description: UserMessages.USER_NOT_FOUND })
   findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.userService.findOne(id);
   }
@@ -50,11 +50,11 @@ export class UserController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update user' })
   @ApiParam({ name: 'id', format: 'uuid' })
-  @ApiResponse({ status: 200, description: Messages.USER_UPDATED })
-  @ApiResponse({ status: 404, description: Messages.USER_NOT_FOUND })
+  @ApiResponse({ status: 200, description: UserMessages.USER_UPDATED })
+  @ApiResponse({ status: 404, description: UserMessages.USER_NOT_FOUND })
   @ApiResponse({
     status: 409,
-    description: Messages.USER_EMAIL_ALREADY_EXISTS,
+    description: UserMessages.USER_EMAIL_ALREADY_EXISTS,
   })
   update(
     @Param('id', ParseUUIDPipe) id: string,

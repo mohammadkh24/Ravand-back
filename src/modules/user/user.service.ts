@@ -7,7 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { User } from './entities/user.entity';
-import { Messages } from 'src/common/enums/messages.enum';
+import { UserMessages } from 'src/common/enums/messages.enum';
 import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
@@ -53,7 +53,7 @@ export class UserService {
     });
 
     if (!user) {
-      throw new NotFoundException(Messages.USER_NOT_FOUND);
+      throw new NotFoundException(UserMessages.USER_NOT_FOUND);
     }
 
     return { data: user };
@@ -65,7 +65,7 @@ export class UserService {
     });
 
     if (!user) {
-      throw new NotFoundException(Messages.USER_NOT_FOUND);
+      throw new NotFoundException(UserMessages.USER_NOT_FOUND);
     }
 
     if (updateUserDto.email && updateUserDto.email !== user.email) {
@@ -74,7 +74,7 @@ export class UserService {
       });
 
       if (existingUser) {
-        throw new ConflictException(Messages.USER_EMAIL_ALREADY_EXISTS);
+        throw new ConflictException(UserMessages.USER_EMAIL_ALREADY_EXISTS);
       }
 
       user.email = updateUserDto.email;
