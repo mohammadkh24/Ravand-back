@@ -7,6 +7,7 @@ import { UserModule } from './modules/user/user.module';
 import { CreatorProfileModule } from './modules/creator-profile/creator-profile.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { SocialPageModule } from './modules/social-page/social-page.module';
+import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module';
 
 @Module({
   imports: [
@@ -28,6 +29,8 @@ import { SocialPageModule } from './modules/social-page/social-page.module';
     AuthModule,
 
     SocialPageModule,
+
+    PageSnapshotModule,
 
   ],
 

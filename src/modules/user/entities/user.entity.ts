@@ -10,6 +10,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { UserRole } from '../enums/user-role.enum';
 
 @Entity(entityNames.User)
 export class User {
@@ -27,6 +28,12 @@ export class User {
 
   @OneToMany(() => SocialPage, (socialPage) => socialPage.user)
   socialPages: SocialPage[];
+  @Column({
+    type: 'enum',
+    enum: UserRole,
+    default: UserRole.USER,
+  })
+  role: UserRole;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

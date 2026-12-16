@@ -32,4 +32,12 @@ export enum socialPageMessages {
     SOCIAL_PAGE_NOT_FOUND = 'صفحه اجتماعی موردنظر یافت نشد.',
     SOCIAL_PAGE_ALREADY_EXISTS = 'این صفحه اجتماعی قبلاً برای کاربر ثبت شده است.',
   }
+
+  export enum pageSnapshotMessages {
+    PAGE_SNAPSHOT_CREATED = 'آمار صفحه اجتماعی با موفقیت ثبت شد.',
+    PAGE_SNAPSHOT_FOUND = 'اطلاعات آمار صفحه اجتماعی با موفقیت دریافت شد.',
+    PAGE_SNAPSHOT_UPDATED = 'آمار صفحه اجتماعی با موفقیت ویرایش شد.',
+    PAGE_SNAPSHOT_DELETED = 'آمار صفحه اجتماعی با موفقیت حذف شد.',
+    PAGE_SNAPSHOT_NOT_FOUND = 'آمار ثبت‌شده موردنظر یافت نشد.',
+  }
   

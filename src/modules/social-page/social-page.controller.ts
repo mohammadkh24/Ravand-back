@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -34,10 +33,7 @@ export class SocialPageController {
 
   @Post()
   @ApiOperation({ summary: 'Create social page' })
-  create(
-    @Req() req: AuthenticatedRequest,
-    @Body() dto: CreateSocialPageDto,
-  ) {
+  create(@Req() req: AuthenticatedRequest, @Body() dto: CreateSocialPageDto) {
     return this.socialPageService.create(req.user.id, dto);
   }
 
@@ -49,10 +45,7 @@ export class SocialPageController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get social page by ID' })
-  findOne(
-    @Req() req: AuthenticatedRequest,
-    @Param('id') id: string,
-  ) {
+  findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.socialPageService.findOne(req.user.id, id);
   }
 
@@ -68,10 +61,7 @@ export class SocialPageController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete social page' })
-  remove(
-    @Req() req: AuthenticatedRequest,
-    @Param('id') id: string,
-  ) {
+  remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.socialPageService.remove(req.user.id, id);
   }
 }

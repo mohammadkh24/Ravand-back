@@ -12,6 +12,7 @@ import { User } from 'src/modules/user/entities/user.entity';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { AuthMessages } from 'src/common/enums/messages.enum';
+import { UserRole } from '../user/enums/user-role.enum';
 
 @Injectable()
 export class AuthService {
@@ -32,14 +33,29 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
 
-    const user = this.userRepository.create({
-      email: dto.email,
-      passwordHash,
-    });
+    const savedUser = await this.userRepository.manager.transaction(
+      async (manager) => {
+        await manager.query('LOCK TABLE "users" IN SHARE ROW EXCLUSIVE MODE');
 
-    const savedUser = await this.userRepository.save(user);
+        const userRepository = manager.getRepository(User);
 
-    const accessToken = await this.generateToken(savedUser.id, savedUser.email);
+        const usersCount = await userRepository.count();
+
+        const user = userRepository.create({
+          email: dto.email,
+          passwordHash,
+          role: usersCount === 0 ? UserRole.ADMIN : UserRole.USER,
+        });
+
+        return userRepository.save(user);
+      },
+    );
+
+    const accessToken = await this.generateToken(
+      savedUser.id,
+      savedUser.email,
+      savedUser.role,
+    );
 
     return {
       message: AuthMessages.REGISTER_SUCCESS,
@@ -48,6 +64,7 @@ export class AuthService {
         user: {
           id: savedUser.id,
           email: savedUser.email,
+          role: savedUser.role,
         },
       },
     };
@@ -64,7 +81,11 @@ export class AuthService {
       throw new UnauthorizedException(AuthMessages.INVALID_CREDENTIALS);
     }
 
-    const accessToken = await this.generateToken(user.id, user.email);
+    const accessToken = await this.generateToken(
+      user.id,
+      user.email,
+      user.role,
+    );
 
     return {
       message: AuthMessages.LOGIN_SUCCESS,
@@ -73,6 +94,7 @@ export class AuthService {
         user: {
           id: user.id,
           email: user.email,
+          role: user.role,
         },
       },
     };
@@ -84,6 +106,7 @@ export class AuthService {
       select: {
         id: true,
         email: true,
+        role: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -96,10 +119,11 @@ export class AuthService {
     return { data: user };
   }
 
-  private generateToken(userId: string, email: string) {
+  private generateToken(userId: string, email: string, role: UserRole) {
     return this.jwtService.signAsync({
       sub: userId,
       email,
+      role,
     });
   }
 }
