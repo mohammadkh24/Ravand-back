@@ -30,6 +30,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       select: {
         id: true,
         email: true,
+        role: true,
       },
     });
 
@@ -38,8 +39,9 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     return {
-      userId: user.id,
+      id: user.id,
       email: user.email,
+      role: user.role,
     };
   }
 }
