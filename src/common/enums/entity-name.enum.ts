@@ -7,4 +7,5 @@ export enum entityNames {
   Content_Metric_Snapshot = 'content_metric_snapshots',
   Analysis_Run = 'analysis_run',
   Metric_Result = 'metric_results',
+  Insight = 'insight',
 }

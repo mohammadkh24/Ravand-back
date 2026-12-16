@@ -12,6 +12,7 @@ import { ContentItemModule } from './modules/content-item/content-item.module';
 import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/content-metric-snapshot.module';
 import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
 import { MetricResultModule } from './modules/metric-result/metric-result.module';
+import { InsightModule } from './modules/insight/insight.module';
 
 @Module({
   imports: [
@@ -43,6 +44,8 @@ import { MetricResultModule } from './modules/metric-result/metric-result.module
     AnalysisRunModule,
 
     MetricResultModule,
+
+    InsightModule,
 
   ],
 

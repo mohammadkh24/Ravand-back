@@ -76,3 +76,12 @@ export enum metricResultMessages {
   ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
   ANALYSIS_RUN_NOT_RUNNING = 'ثبت نتایج فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
 }
+
+export enum insightMessages {
+  INSIGHTS_CREATED = 'بینش‌های تحلیلی با موفقیت ثبت شدند.',
+  INSIGHTS_FOUND = 'فهرست بینش‌های تحلیلی با موفقیت دریافت شد.',
+  INSIGHT_FOUND = 'اطلاعات بینش تحلیلی با موفقیت دریافت شد.',
+  INSIGHT_NOT_FOUND = 'بینش تحلیلی موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_RUNNING = 'ثبت بینش فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
+}
