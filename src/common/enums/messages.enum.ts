@@ -67,3 +67,12 @@ export enum analysisRunMessages {
   ANALYSIS_RUN_CANNOT_COMPLETE = 'این تحلیل در وضعیت قابل تکمیل قرار ندارد.',
   ANALYSIS_RUN_FAILED = 'اجرای تحلیل با خطا مواجه شد.',
 }
+
+export enum metricResultMessages {
+  METRIC_RESULTS_CREATED = 'نتایج تحلیل با موفقیت ثبت شدند.',
+  METRIC_RESULTS_FOUND = 'فهرست نتایج تحلیل با موفقیت دریافت شد.',
+  METRIC_RESULT_FOUND = 'اطلاعات نتیجه تحلیل با موفقیت دریافت شد.',
+  METRIC_RESULT_NOT_FOUND = 'نتیجه تحلیل موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_RUNNING = 'ثبت نتایج فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
+}

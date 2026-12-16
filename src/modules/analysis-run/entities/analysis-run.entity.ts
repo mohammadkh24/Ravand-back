@@ -6,10 +6,12 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { AnalysisStatus } from '../enums/analysis-status.enum';
+import { MetricResult } from 'src/modules/metric-result/entities/metric-result.entity';
 
 @Entity(entityNames.Analysis_Run)
 export class AnalysisRun {
@@ -37,6 +39,9 @@ export class AnalysisRun {
   })
   @JoinColumn({ name: 'social_page_id' })
   socialPage: SocialPage;
+
+  @OneToMany(() => MetricResult, (metricResult) => metricResult.analysisRun)
+  metricResults: MetricResult[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

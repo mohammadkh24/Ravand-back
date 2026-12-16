@@ -11,6 +11,7 @@ import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module
 import { ContentItemModule } from './modules/content-item/content-item.module';
 import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/content-metric-snapshot.module';
 import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
+import { MetricResultModule } from './modules/metric-result/metric-result.module';
 
 @Module({
   imports: [
@@ -40,6 +41,8 @@ import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
     ContentMetricSnapshotModule,
 
     AnalysisRunModule,
+
+    MetricResultModule,
 
   ],
 
