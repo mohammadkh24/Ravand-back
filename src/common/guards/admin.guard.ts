@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   Injectable,
 } from '@nestjs/common';
+
 import { UserRole } from 'src/modules/user/enums/user-role.enum';
 
 @Injectable()
