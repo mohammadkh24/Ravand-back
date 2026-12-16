@@ -13,6 +13,7 @@ import {
 import { AnalysisStatus } from '../enums/analysis-status.enum';
 import { MetricResult } from 'src/modules/metric-result/entities/metric-result.entity';
 import { Insight } from 'src/modules/insight/entities/insight.entity';
+import { Recommendation } from 'src/modules/recommendation/entities/recommendation.entity';
 
 @Entity(entityNames.Analysis_Run)
 export class AnalysisRun {
@@ -45,7 +46,13 @@ export class AnalysisRun {
   metricResults: MetricResult[];
 
   @OneToMany(() => Insight, (insight) => insight.analysisRun)
-insights: Insight[];
+  insights: Insight[];
+
+  @OneToMany(
+    () => Recommendation,
+    (recommendation) => recommendation.analysisRun,
+  )
+  recommendations: Recommendation[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

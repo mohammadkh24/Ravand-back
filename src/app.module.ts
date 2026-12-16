@@ -13,6 +13,7 @@ import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/c
 import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
 import { MetricResultModule } from './modules/metric-result/metric-result.module';
 import { InsightModule } from './modules/insight/insight.module';
+import { RecommendationModule } from './modules/recommendation/recommendation.module';
 
 @Module({
   imports: [
@@ -46,6 +47,8 @@ import { InsightModule } from './modules/insight/insight.module';
     MetricResultModule,
 
     InsightModule,
+
+    RecommendationModule,
 
   ],
 

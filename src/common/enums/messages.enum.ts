@@ -85,3 +85,12 @@ export enum insightMessages {
   ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
   ANALYSIS_RUN_NOT_RUNNING = 'ثبت بینش فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
 }
+
+export enum recommendationMessages {
+  RECOMMENDATIONS_CREATED = 'پیشنهادها با موفقیت ثبت شدند.',
+  RECOMMENDATIONS_FOUND = 'فهرست پیشنهادها با موفقیت دریافت شد.',
+  RECOMMENDATION_FOUND = 'اطلاعات پیشنهاد با موفقیت دریافت شد.',
+  RECOMMENDATION_NOT_FOUND = 'پیشنهاد موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
+  ANALYSIS_RUN_NOT_RUNNING = 'ثبت پیشنهاد فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
+}
