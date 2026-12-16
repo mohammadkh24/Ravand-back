@@ -4,11 +4,13 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { User } from '../../user/entities/user.entity';
 import { entityNames } from 'src/common/enums/entity-name.enum';
+import { ContentItem } from 'src/modules/content-item/entities/content-item.entity';
 
 export enum SocialPlatform {
   INSTAGRAM = 'instagram',
@@ -44,6 +46,9 @@ export class SocialPage {
   })
   @JoinColumn({ name: 'user_id' })
   user: User;
+
+  @OneToMany(() => ContentItem, (contentItem) => contentItem.socialPage)
+  contentItems: ContentItem[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

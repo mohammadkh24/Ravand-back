@@ -23,21 +23,28 @@ export enum AuthMessages {
   UNAUTHORIZED = 'برای دسترسی به این بخش ابتدا وارد شوید.',
 }
 
-
 export enum socialPageMessages {
-    SOCIAL_PAGE_CREATED = 'صفحه اجتماعی با موفقیت ایجاد شد.',
-    SOCIAL_PAGE_FOUND = 'اطلاعات صفحه اجتماعی با موفقیت دریافت شد.',
-    SOCIAL_PAGE_UPDATED = 'صفحه اجتماعی با موفقیت ویرایش شد.',
-    SOCIAL_PAGE_DELETED = 'صفحه اجتماعی با موفقیت حذف شد.',
-    SOCIAL_PAGE_NOT_FOUND = 'صفحه اجتماعی موردنظر یافت نشد.',
-    SOCIAL_PAGE_ALREADY_EXISTS = 'این صفحه اجتماعی قبلاً برای کاربر ثبت شده است.',
-  }
+  SOCIAL_PAGE_CREATED = 'صفحه اجتماعی با موفقیت ایجاد شد.',
+  SOCIAL_PAGE_FOUND = 'اطلاعات صفحه اجتماعی با موفقیت دریافت شد.',
+  SOCIAL_PAGE_UPDATED = 'صفحه اجتماعی با موفقیت ویرایش شد.',
+  SOCIAL_PAGE_DELETED = 'صفحه اجتماعی با موفقیت حذف شد.',
+  SOCIAL_PAGE_NOT_FOUND = 'صفحه اجتماعی موردنظر یافت نشد.',
+  SOCIAL_PAGE_ALREADY_EXISTS = 'این صفحه اجتماعی قبلاً برای کاربر ثبت شده است.',
+}
 
-  export enum pageSnapshotMessages {
-    PAGE_SNAPSHOT_CREATED = 'آمار صفحه اجتماعی با موفقیت ثبت شد.',
-    PAGE_SNAPSHOT_FOUND = 'اطلاعات آمار صفحه اجتماعی با موفقیت دریافت شد.',
-    PAGE_SNAPSHOT_UPDATED = 'آمار صفحه اجتماعی با موفقیت ویرایش شد.',
-    PAGE_SNAPSHOT_DELETED = 'آمار صفحه اجتماعی با موفقیت حذف شد.',
-    PAGE_SNAPSHOT_NOT_FOUND = 'آمار ثبت‌شده موردنظر یافت نشد.',
-  }
-  
+export enum pageSnapshotMessages {
+  PAGE_SNAPSHOT_CREATED = 'آمار صفحه اجتماعی با موفقیت ثبت شد.',
+  PAGE_SNAPSHOT_FOUND = 'اطلاعات آمار صفحه اجتماعی با موفقیت دریافت شد.',
+  PAGE_SNAPSHOT_UPDATED = 'آمار صفحه اجتماعی با موفقیت ویرایش شد.',
+  PAGE_SNAPSHOT_DELETED = 'آمار صفحه اجتماعی با موفقیت حذف شد.',
+  PAGE_SNAPSHOT_NOT_FOUND = 'آمار ثبت‌شده موردنظر یافت نشد.',
+}
+
+export enum contentItemMessages {
+  CONTENT_ITEM_CREATED = 'محتوا با موفقیت ثبت شد.',
+  CONTENT_ITEMS_FOUND = 'فهرست محتواها با موفقیت دریافت شد.',
+  CONTENT_ITEM_FOUND = 'اطلاعات محتوا با موفقیت دریافت شد.',
+  CONTENT_ITEM_UPDATED = 'محتوا با موفقیت ویرایش شد.',
+  CONTENT_ITEM_DELETED = 'محتوا با موفقیت حذف شد.',
+  CONTENT_ITEM_NOT_FOUND = 'محتوای موردنظر یافت نشد.',
+}

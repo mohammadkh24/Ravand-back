@@ -8,6 +8,7 @@ import { CreatorProfileModule } from './modules/creator-profile/creator-profile.
 import { AuthModule } from './modules/auth/auth.module';
 import { SocialPageModule } from './modules/social-page/social-page.module';
 import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module';
+import { ContentItemModule } from './modules/content-item/content-item.module';
 
 @Module({
   imports: [
@@ -31,6 +32,8 @@ import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module
     SocialPageModule,
 
     PageSnapshotModule,
+
+    ContentItemModule,
 
   ],
 
