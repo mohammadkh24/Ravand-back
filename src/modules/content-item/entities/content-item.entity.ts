@@ -6,11 +6,13 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 
 import { ContentType } from '../enums/content-type.enum';
+import { ContentMetricSnapshot } from 'src/modules/content-metric-snapshot/entities/content-metric-snapshot.entity';
 
 @Entity(entityNames.Content_Item)
 export class ContentItem {
@@ -40,6 +42,12 @@ export class ContentItem {
   })
   @JoinColumn({ name: 'social_page_id' })
   socialPage: SocialPage;
+
+  @OneToMany(
+    () => ContentMetricSnapshot,
+    (metricSnapshot) => metricSnapshot.contentItem,
+  )
+  metricSnapshots: ContentMetricSnapshot[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

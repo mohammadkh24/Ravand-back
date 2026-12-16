@@ -48,3 +48,12 @@ export enum contentItemMessages {
   CONTENT_ITEM_DELETED = 'محتوا با موفقیت حذف شد.',
   CONTENT_ITEM_NOT_FOUND = 'محتوای موردنظر یافت نشد.',
 }
+
+export enum contentMetricSnapshotMessages {
+  CONTENT_METRIC_SNAPSHOT_CREATED = 'آمار محتوا با موفقیت ثبت شد.',
+  CONTENT_METRIC_SNAPSHOTS_FOUND = 'تاریخچه آمار محتوا با موفقیت دریافت شد.',
+  CONTENT_METRIC_SNAPSHOT_FOUND = 'اطلاعات آمار محتوا با موفقیت دریافت شد.',
+  CONTENT_METRIC_SNAPSHOT_UPDATED = 'آمار محتوا با موفقیت ویرایش شد.',
+  CONTENT_METRIC_SNAPSHOT_DELETED = 'آمار محتوا با موفقیت حذف شد.',
+  CONTENT_METRIC_SNAPSHOT_NOT_FOUND = 'رکورد آمار موردنظر یافت نشد.',
+}

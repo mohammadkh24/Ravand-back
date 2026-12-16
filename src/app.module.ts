@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { SocialPageModule } from './modules/social-page/social-page.module';
 import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module';
 import { ContentItemModule } from './modules/content-item/content-item.module';
+import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/content-metric-snapshot.module';
 
 @Module({
   imports: [
@@ -34,6 +35,8 @@ import { ContentItemModule } from './modules/content-item/content-item.module';
     PageSnapshotModule,
 
     ContentItemModule,
+
+    ContentMetricSnapshotModule,
 
   ],
 
