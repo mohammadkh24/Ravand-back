@@ -28,7 +28,7 @@ interface AuthenticatedRequest extends Request {
 @ApiTags('Social Page')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
-@Controller('social-page')
+@Controller('social-pages')
 export class SocialPageController {
   constructor(private readonly socialPageService: SocialPageService) {}
 

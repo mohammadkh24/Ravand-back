@@ -22,7 +22,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { UserMessages } from 'src/common/enums/messages.enum';
 
 @ApiTags('Users')
-@Controller('user')
+@Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 

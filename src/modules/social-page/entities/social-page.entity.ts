@@ -29,7 +29,11 @@ export class SocialPage {
   @Column({ length: 100 })
   username: string;
 
-  @Column({ length: 150, nullable: true })
+  @Column({
+    type: 'varchar',
+    length: 150,
+    nullable: true,
+  })
   title: string | null;
 
   @Column({ length: 100 })

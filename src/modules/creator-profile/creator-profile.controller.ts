@@ -26,7 +26,7 @@ interface AuthenticatedRequest extends Request {
 @ApiTags('Creator Profile')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
-@Controller('creator-profile')
+@Controller('creator-profiles')
 export class CreatorProfileController {
   constructor(private readonly creatorProfileService: CreatorProfileService) {}
 
