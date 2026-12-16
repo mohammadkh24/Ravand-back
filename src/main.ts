@@ -40,8 +40,8 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter())
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('product-manage')
-    .setDescription('.........')
+    .setTitle('Ravand')
+    .setDescription('A new way to understand growth.')
     .addBearerAuth()
     .setVersion('1.0.0')
     .addTag("Auth")

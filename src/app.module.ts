@@ -6,6 +6,7 @@ import { TypeOrmDbConfig } from './config/typeorm-db-config';
 import { UserModule } from './modules/user/user.module';
 import { CreatorProfileModule } from './modules/creator-profile/creator-profile.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { SocialPageModule } from './modules/social-page/social-page.module';
 
 @Module({
   imports: [
@@ -25,6 +26,8 @@ import { AuthModule } from './modules/auth/auth.module';
     CreatorProfileModule,
 
     AuthModule,
+
+    SocialPageModule,
 
   ],
 

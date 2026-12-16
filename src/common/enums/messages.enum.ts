@@ -22,3 +22,14 @@ export enum AuthMessages {
   EMAIL_ALREADY_EXISTS = 'این ایمیل قبلاً ثبت شده است.',
   UNAUTHORIZED = 'برای دسترسی به این بخش ابتدا وارد شوید.',
 }
+
+
+export enum socialPageMessages {
+    SOCIAL_PAGE_CREATED = 'صفحه اجتماعی با موفقیت ایجاد شد.',
+    SOCIAL_PAGE_FOUND = 'اطلاعات صفحه اجتماعی با موفقیت دریافت شد.',
+    SOCIAL_PAGE_UPDATED = 'صفحه اجتماعی با موفقیت ویرایش شد.',
+    SOCIAL_PAGE_DELETED = 'صفحه اجتماعی با موفقیت حذف شد.',
+    SOCIAL_PAGE_NOT_FOUND = 'صفحه اجتماعی موردنظر یافت نشد.',
+    SOCIAL_PAGE_ALREADY_EXISTS = 'این صفحه اجتماعی قبلاً برای کاربر ثبت شده است.',
+  }
+  

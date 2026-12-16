@@ -1,9 +1,11 @@
 import { entityNames } from 'src/common/enums/entity-name.enum';
 import { CreatorProfile } from 'src/modules/creator-profile/entities/creator-profile.entity';
+import { SocialPage } from 'src/modules/social-page/entities/social-page.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -22,6 +24,9 @@ export class User {
 
   @OneToOne(() => CreatorProfile, (creatorProfile) => creatorProfile.user)
   creatorProfile: CreatorProfile;
+
+  @OneToMany(() => SocialPage, (socialPage) => socialPage.user)
+  socialPages: SocialPage[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
