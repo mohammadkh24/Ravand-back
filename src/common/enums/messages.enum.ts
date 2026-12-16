@@ -57,3 +57,13 @@ export enum contentMetricSnapshotMessages {
   CONTENT_METRIC_SNAPSHOT_DELETED = 'آمار محتوا با موفقیت حذف شد.',
   CONTENT_METRIC_SNAPSHOT_NOT_FOUND = 'رکورد آمار موردنظر یافت نشد.',
 }
+
+export enum analysisRunMessages {
+  ANALYSIS_RUN_CREATED = 'درخواست تحلیل با موفقیت ثبت شد.',
+  ANALYSIS_RUNS_FOUND = 'فهرست تحلیل‌ها با موفقیت دریافت شد.',
+  ANALYSIS_RUN_FOUND = 'اطلاعات تحلیل با موفقیت دریافت شد.',
+  ANALYSIS_RUN_NOT_FOUND = 'تحلیل موردنظر یافت نشد.',
+  ANALYSIS_RUN_ALREADY_STARTED = 'این تحلیل قبلاً شروع شده یا در وضعیت انتظار نیست.',
+  ANALYSIS_RUN_CANNOT_COMPLETE = 'این تحلیل در وضعیت قابل تکمیل قرار ندارد.',
+  ANALYSIS_RUN_FAILED = 'اجرای تحلیل با خطا مواجه شد.',
+}

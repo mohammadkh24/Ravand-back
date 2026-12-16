@@ -11,6 +11,7 @@ import {
 import { User } from '../../user/entities/user.entity';
 import { entityNames } from 'src/common/enums/entity-name.enum';
 import { ContentItem } from 'src/modules/content-item/entities/content-item.entity';
+import { AnalysisRun } from 'src/modules/analysis-run/entities/analysis-run.entity';
 
 export enum SocialPlatform {
   INSTAGRAM = 'instagram',
@@ -49,6 +50,9 @@ export class SocialPage {
 
   @OneToMany(() => ContentItem, (contentItem) => contentItem.socialPage)
   contentItems: ContentItem[];
+
+  @OneToMany(() => AnalysisRun, (analysisRun) => analysisRun.socialPage)
+  analysisRuns: AnalysisRun[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

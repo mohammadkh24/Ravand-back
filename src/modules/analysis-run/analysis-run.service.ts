@@ -1,0 +1,154 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+import { analysisRunMessages } from 'src/common/enums/messages.enum';
+import { socialPageMessages } from 'src/common/enums/messages.enum';
+import { AnalysisRun } from './entities/analysis-run.entity';
+import { AnalysisStatus } from './enums/analysis-status.enum';
+import { CreateAnalysisRunDto } from './dto/create-analysis-run.dto';
+import { SocialPage } from '../social-page/entities/social-page.entity';
+
+@Injectable()
+export class AnalysisRunService {
+  constructor(
+    @InjectRepository(AnalysisRun)
+    private readonly analysisRunRepository: Repository<AnalysisRun>,
+
+    @InjectRepository(SocialPage)
+    private readonly socialPageRepository: Repository<SocialPage>,
+  ) {}
+
+  async create(userId: string, dto: CreateAnalysisRunDto) {
+    const socialPage = await this.socialPageRepository.findOne({
+      where: {
+        id: dto.socialPageId,
+        user: { id: userId },
+      },
+    });
+
+    if (!socialPage) {
+      throw new NotFoundException(socialPageMessages.SOCIAL_PAGE_NOT_FOUND);
+    }
+
+    const analysisRun = this.analysisRunRepository.create({
+      socialPage,
+      status: AnalysisStatus.PENDING,
+    });
+
+    const savedAnalysisRun = await this.analysisRunRepository.save(analysisRun);
+
+    return {
+      message: analysisRunMessages.ANALYSIS_RUN_CREATED,
+      data: savedAnalysisRun,
+    };
+  }
+
+  async findAll(userId: string) {
+    const analysisRuns = await this.analysisRunRepository.find({
+      where: {
+        socialPage: {
+          user: { id: userId },
+        },
+      },
+      relations: {
+        socialPage: true,
+      },
+      order: {
+        createdAt: 'DESC',
+      },
+    });
+
+    return {
+      message: analysisRunMessages.ANALYSIS_RUNS_FOUND,
+      data: analysisRuns,
+    };
+  }
+
+  async findOne(userId: string, id: string) {
+    const analysisRun = await this.analysisRunRepository.findOne({
+      where: {
+        id,
+        socialPage: {
+          user: { id: userId },
+        },
+      },
+      relations: {
+        socialPage: true,
+      },
+    });
+
+    if (!analysisRun) {
+      throw new NotFoundException(analysisRunMessages.ANALYSIS_RUN_NOT_FOUND);
+    }
+
+    return {
+      message: analysisRunMessages.ANALYSIS_RUN_FOUND,
+      data: analysisRun,
+    };
+  }
+
+  async markAsRunning(id: string) {
+    const analysisRun = await this.findAnalysisRunOrFail(id);
+
+    if (analysisRun.status !== AnalysisStatus.PENDING) {
+      throw new BadRequestException(
+        analysisRunMessages.ANALYSIS_RUN_ALREADY_STARTED,
+      );
+    }
+
+    analysisRun.status = AnalysisStatus.RUNNING;
+    analysisRun.startedAt = new Date();
+
+    return this.analysisRunRepository.save(analysisRun);
+  }
+
+  async markAsCompleted(id: string) {
+    const analysisRun = await this.findAnalysisRunOrFail(id);
+
+    if (analysisRun.status !== AnalysisStatus.RUNNING) {
+      throw new BadRequestException(
+        analysisRunMessages.ANALYSIS_RUN_CANNOT_COMPLETE,
+      );
+    }
+
+    analysisRun.status = AnalysisStatus.COMPLETED;
+    analysisRun.completedAt = new Date();
+    analysisRun.errorMessage = null;
+
+    return this.analysisRunRepository.save(analysisRun);
+  }
+
+  async markAsFailed(id: string, errorMessage: string) {
+    const analysisRun = await this.findAnalysisRunOrFail(id);
+
+    if (
+      analysisRun.status !== AnalysisStatus.PENDING &&
+      analysisRun.status !== AnalysisStatus.RUNNING
+    ) {
+      throw new BadRequestException(analysisRunMessages.ANALYSIS_RUN_FAILED);
+    }
+
+    analysisRun.status = AnalysisStatus.FAILED;
+    analysisRun.completedAt = new Date();
+    analysisRun.errorMessage = errorMessage;
+
+    return this.analysisRunRepository.save(analysisRun);
+  }
+
+  private async findAnalysisRunOrFail(id: string) {
+    const analysisRun = await this.analysisRunRepository.findOne({
+      where: { id },
+    });
+
+    if (!analysisRun) {
+      throw new NotFoundException(analysisRunMessages.ANALYSIS_RUN_NOT_FOUND);
+    }
+
+    return analysisRun;
+  }
+}

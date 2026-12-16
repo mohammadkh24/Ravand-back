@@ -4,5 +4,6 @@ export enum entityNames {
   Social_Page = 'social_pages',
   Page_Snapshot = 'page_snapshots',
   Content_Item = 'content_items',
-  Content_Metric_Snapshot = 'content_metric_snapshots'
+  Content_Metric_Snapshot = 'content_metric_snapshots',
+  Analysis_Run = 'analysis_run'
 }

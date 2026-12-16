@@ -10,6 +10,7 @@ import { SocialPageModule } from './modules/social-page/social-page.module';
 import { PageSnapshotModule } from './modules/page-snapshot/page-snapshot.module';
 import { ContentItemModule } from './modules/content-item/content-item.module';
 import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/content-metric-snapshot.module';
+import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
 
 @Module({
   imports: [
@@ -37,6 +38,8 @@ import { ContentMetricSnapshotModule } from './modules/content-metric-snapshot/c
     ContentItemModule,
 
     ContentMetricSnapshotModule,
+
+    AnalysisRunModule,
 
   ],
 
