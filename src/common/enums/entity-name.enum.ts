@@ -9,4 +9,5 @@ export enum entityNames {
   Metric_Result = 'metric_results',
   Insight = 'insight',
   Recommendation = 'recommendations',
+  Recommendation_Feedback = 'recommendation_feedbacks',
 }

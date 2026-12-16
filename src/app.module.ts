@@ -14,6 +14,7 @@ import { AnalysisRunModule } from './modules/analysis-run/analysis-run.module';
 import { MetricResultModule } from './modules/metric-result/metric-result.module';
 import { InsightModule } from './modules/insight/insight.module';
 import { RecommendationModule } from './modules/recommendation/recommendation.module';
+import { RecommendationFeedbackModule } from './modules/recommendation-feedback/recommendation-feedback.module';
 
 @Module({
   imports: [
@@ -49,6 +50,8 @@ import { RecommendationModule } from './modules/recommendation/recommendation.mo
     InsightModule,
 
     RecommendationModule,
+
+    RecommendationFeedbackModule,
 
   ],
 

@@ -6,11 +6,13 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { RecommendationCategory } from '../enums/recommendation-category.enum';
 import { RecommendationPriority } from '../enums/recommendation-priority.enum';
+import { RecommendationFeedback } from 'src/modules/recommendation-feedback/entities/recommendation-feedback.entity';
 
 @Entity(entityNames.Recommendation)
 export class Recommendation {
@@ -41,6 +43,9 @@ export class Recommendation {
   })
   @JoinColumn({ name: 'analysis_run_id' })
   analysisRun: AnalysisRun;
+
+  @OneToOne(() => RecommendationFeedback, (feedback) => feedback.recommendation)
+  feedback: RecommendationFeedback;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

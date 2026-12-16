@@ -94,3 +94,13 @@ export enum recommendationMessages {
   ANALYSIS_RUN_NOT_FOUND = 'اجرای تحلیل موردنظر یافت نشد.',
   ANALYSIS_RUN_NOT_RUNNING = 'ثبت پیشنهاد فقط برای تحلیل در حال اجرا امکان‌پذیر است.',
 }
+
+export enum recommendationFeedbackMessages {
+  RECOMMENDATION_FEEDBACK_CREATED = 'بازخورد پیشنهاد با موفقیت ثبت شد.',
+  RECOMMENDATION_FEEDBACK_FOUND = 'اطلاعات بازخورد با موفقیت دریافت شد.',
+  RECOMMENDATION_FEEDBACK_UPDATED = 'بازخورد پیشنهاد با موفقیت به‌روزرسانی شد.',
+  RECOMMENDATION_FEEDBACK_NOT_FOUND = 'بازخورد موردنظر یافت نشد.',
+  RECOMMENDATION_NOT_FOUND = 'پیشنهاد موردنظر یافت نشد.',
+  RECOMMENDATION_FEEDBACK_ALREADY_EXISTS = 'برای این پیشنهاد قبلاً بازخورد ثبت شده است.',
+  RECOMMENDATION_FEEDBACK_INVALID_STATUS = 'وضعیت انتخاب‌شده برای این عملیات معتبر نیست.',
+}
