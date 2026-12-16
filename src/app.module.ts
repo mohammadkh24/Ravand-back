@@ -15,6 +15,7 @@ import { MetricResultModule } from './modules/metric-result/metric-result.module
 import { InsightModule } from './modules/insight/insight.module';
 import { RecommendationModule } from './modules/recommendation/recommendation.module';
 import { RecommendationFeedbackModule } from './modules/recommendation-feedback/recommendation-feedback.module';
+import { AdminModule } from './modules/admin/admin.module';
 
 @Module({
   imports: [
@@ -52,6 +53,8 @@ import { RecommendationFeedbackModule } from './modules/recommendation-feedback/
     RecommendationModule,
 
     RecommendationFeedbackModule,
+
+    AdminModule,
 
   ],
 

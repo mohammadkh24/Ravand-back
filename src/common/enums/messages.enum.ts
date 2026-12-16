@@ -104,3 +104,7 @@ export enum recommendationFeedbackMessages {
   RECOMMENDATION_FEEDBACK_ALREADY_EXISTS = 'برای این پیشنهاد قبلاً بازخورد ثبت شده است.',
   RECOMMENDATION_FEEDBACK_INVALID_STATUS = 'وضعیت انتخاب‌شده برای این عملیات معتبر نیست.',
 }
+
+export enum adminMessages {
+  ADMIN_DASHBOARD_OVERVIEW_FOUND = 'اطلاعات داشبورد مدیریت با موفقیت دریافت شد.',
+}
