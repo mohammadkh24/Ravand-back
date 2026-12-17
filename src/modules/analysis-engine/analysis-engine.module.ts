@@ -10,6 +10,7 @@ import { AnalysisDataCollectorService } from './collectors/analysis-data-collect
 import { ContentMetricsCalculatorService } from './calculators/content-metrics-calculator.service';
 import { ContentPerformanceAnalyzerService } from './analyzers/content-performance-analyzer.service';
 import { InsightGeneratorService } from './generators/insight-generator.service';
+import { RecommendationGeneratorService } from './generators/recommendation-generator.service';
 
 @Module({
   imports: [
@@ -24,13 +25,15 @@ import { InsightGeneratorService } from './generators/insight-generator.service'
     AnalysisDataCollectorService,
     ContentMetricsCalculatorService,
     ContentPerformanceAnalyzerService,
-    InsightGeneratorService
+    InsightGeneratorService,
+    RecommendationGeneratorService,
   ],
   exports: [
     AnalysisDataCollectorService,
     ContentMetricsCalculatorService,
     ContentPerformanceAnalyzerService,
-    InsightGeneratorService
+    InsightGeneratorService,
+    RecommendationGeneratorService,
   ],
 })
 export class AnalysisEngineModule {}
