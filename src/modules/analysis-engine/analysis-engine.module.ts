@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { AnalysisRunModule } from '../analysis-run/analysis-run.module';
+import { MetricResultModule } from '../metric-result/metric-result.module';
+import { InsightModule } from '../insight/insight.module';
+import { RecommendationModule } from '../recommendation/recommendation.module';
+
 import { AnalysisRun } from '../analysis-run/entities/analysis-run.entity';
 import { ContentItem } from '../content-item/entities/content-item.entity';
 import { ContentMetricSnapshot } from '../content-metric-snapshot/entities/content-metric-snapshot.entity';
@@ -11,6 +16,7 @@ import { ContentMetricsCalculatorService } from './calculators/content-metrics-c
 import { ContentPerformanceAnalyzerService } from './analyzers/content-performance-analyzer.service';
 import { InsightGeneratorService } from './generators/insight-generator.service';
 import { RecommendationGeneratorService } from './generators/recommendation-generator.service';
+import { AnalysisEngineOrchestratorService } from './analysis-engine-orchestrator.service';
 
 @Module({
   imports: [
@@ -20,6 +26,10 @@ import { RecommendationGeneratorService } from './generators/recommendation-gene
       ContentMetricSnapshot,
       PageSnapshot,
     ]),
+    AnalysisRunModule,
+    MetricResultModule,
+    InsightModule,
+    RecommendationModule,
   ],
   providers: [
     AnalysisDataCollectorService,
@@ -27,6 +37,7 @@ import { RecommendationGeneratorService } from './generators/recommendation-gene
     ContentPerformanceAnalyzerService,
     InsightGeneratorService,
     RecommendationGeneratorService,
+    AnalysisEngineOrchestratorService,
   ],
   exports: [
     AnalysisDataCollectorService,
@@ -34,6 +45,7 @@ import { RecommendationGeneratorService } from './generators/recommendation-gene
     ContentPerformanceAnalyzerService,
     InsightGeneratorService,
     RecommendationGeneratorService,
+    AnalysisEngineOrchestratorService,
   ],
 })
 export class AnalysisEngineModule {}
