@@ -12,6 +12,9 @@ import { InsightGeneratorService } from './generators/insight-generator.service'
 import { RecommendationGeneratorService } from './generators/recommendation-generator.service';
 
 import { CalculatedMetrics } from './interfaces/calculated-metrics.interface';
+import { AnalysisStatus } from '../analysis-run/enums/analysis-status.enum';
+
+import { CreateMetricResultDto } from '../metric-result/dto/create-metric-result.dto';
 
 @Injectable()
 export class AnalysisEngineOrchestratorService {
@@ -33,50 +36,54 @@ export class AnalysisEngineOrchestratorService {
     let analysisStarted = false;
 
     try {
-      // 1. Start analysis
+      // Verify analysis ownership before changing its status
+      await this.analysisRunService.findOne(userId, analysisRunId);
+
+      // Start analysis
       await this.analysisRunService.markAsRunning(analysisRunId);
       analysisStarted = true;
 
-      // 2. Collect data
+      // Collect analysis data
       const analysisData = await this.dataCollector.collect(
         userId,
         analysisRunId,
       );
 
-      // 3. Calculate metrics
-      const calculatedMetrics = this.metricsCalculator.calculate(analysisData);
+      // Calculate metrics
+      const metrics = this.metricsCalculator.calculate(analysisData);
 
-      // 4. Analyze content performance
-      const performanceAnalysis = this.performanceAnalyzer.analyze(
+      // Analyze content performance
+      const performance = this.performanceAnalyzer.analyze(
         analysisData,
-        calculatedMetrics,
+        metrics,
       );
 
-      // 5. Generate insights
+      // Generate insights
       const insights = this.insightGenerator.generate(
         analysisData,
-        calculatedMetrics,
-        performanceAnalysis,
+        metrics,
+        performance,
       );
 
-      // 6. Generate recommendations
+      // Generate recommendations
       const recommendations = this.recommendationGenerator.generate(
         analysisData,
-        calculatedMetrics,
-        performanceAnalysis,
+        metrics,
+        performance,
       );
 
-      // 7. Save metric results
-      const metricResults = this.buildMetricResults(calculatedMetrics);
+      // Build metric results
+      const metricResults = this.buildMetricResults(metrics);
 
+      // Save metric results
       await this.metricResultService.createMany(analysisRunId, metricResults);
 
-      // 8. Save insights
+      // Save insights
       if (insights.length > 0) {
         await this.insightService.createMany(analysisRunId, insights);
       }
 
-      // 9. Save recommendations
+      // Save recommendations
       if (recommendations.length > 0) {
         await this.recommendationService.createMany(
           analysisRunId,
@@ -84,48 +91,48 @@ export class AnalysisEngineOrchestratorService {
         );
       }
 
-      // 10. Complete analysis
+      // Complete analysis
       await this.analysisRunService.markAsCompleted(analysisRunId);
-
-      this.logger.log(`Analysis completed successfully: ${analysisRunId}`);
 
       return {
         analysisRunId,
-        status: 'completed',
-        metrics: calculatedMetrics,
-        performance: performanceAnalysis,
+        status: AnalysisStatus.COMPLETED,
+        metrics,
+        performance,
         insightsCount: insights.length,
         recommendationsCount: recommendations.length,
       };
     } catch (error) {
+      // Mark analysis as failed if execution has started
       if (analysisStarted) {
-        const errorMessage =
-          error instanceof Error ? error.message : 'Unknown analysis error';
-
         try {
+          const errorMessage =
+            error instanceof Error
+              ? error.message
+              : 'خطای ناشناخته در اجرای تحلیل';
+
           await this.analysisRunService.markAsFailed(
             analysisRunId,
             errorMessage,
           );
         } catch (statusError) {
           this.logger.error(
-            `Could not mark analysis as failed: ${analysisRunId}`,
-            statusError instanceof Error ? statusError.stack : undefined,
+            'Failed to update analysis status',
+            statusError instanceof Error
+              ? statusError.stack
+              : String(statusError),
           );
         }
       }
-
-      this.logger.error(
-        `Analysis execution failed: ${analysisRunId}`,
-        error instanceof Error ? error.stack : undefined,
-      );
 
       throw error;
     }
   }
 
-  private buildMetricResults(metrics: CalculatedMetrics) {
-    const results = [
+  private buildMetricResults(
+    metrics: CalculatedMetrics,
+  ): CreateMetricResultDto[] {
+    const results: CreateMetricResultDto[] = [
       {
         metricKey: 'total_contents',
         value: metrics.content.total,

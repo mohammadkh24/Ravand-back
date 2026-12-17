@@ -17,6 +17,7 @@ import { ContentPerformanceAnalyzerService } from './analyzers/content-performan
 import { InsightGeneratorService } from './generators/insight-generator.service';
 import { RecommendationGeneratorService } from './generators/recommendation-generator.service';
 import { AnalysisEngineOrchestratorService } from './analysis-engine-orchestrator.service';
+import { AnalysisEngineController } from './analysis-engine.controller';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { AnalysisEngineOrchestratorService } from './analysis-engine-orchestrato
     InsightModule,
     RecommendationModule,
   ],
+  controllers: [AnalysisEngineController],
   providers: [
     AnalysisDataCollectorService,
     ContentMetricsCalculatorService,
