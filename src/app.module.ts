@@ -16,6 +16,7 @@ import { InsightModule } from './modules/insight/insight.module';
 import { RecommendationModule } from './modules/recommendation/recommendation.module';
 import { RecommendationFeedbackModule } from './modules/recommendation-feedback/recommendation-feedback.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { AnalysisEngineModule } from './modules/analysis-engine/analysis-engine.module';
 
 @Module({
   imports: [
@@ -55,6 +56,8 @@ import { AdminModule } from './modules/admin/admin.module';
     RecommendationFeedbackModule,
 
     AdminModule,
+
+    AnalysisEngineModule,
 
   ],
 
