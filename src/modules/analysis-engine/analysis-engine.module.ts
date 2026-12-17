@@ -8,6 +8,7 @@ import { PageSnapshot } from '../page-snapshot/entities/page-snapshot.entity';
 
 import { AnalysisDataCollectorService } from './collectors/analysis-data-collector.service';
 import { ContentMetricsCalculatorService } from './calculators/content-metrics-calculator.service';
+import { ContentPerformanceAnalyzerService } from './analyzers/content-performance-analyzer.service';
 
 @Module({
   imports: [
@@ -18,7 +19,15 @@ import { ContentMetricsCalculatorService } from './calculators/content-metrics-c
       PageSnapshot,
     ]),
   ],
-  providers: [AnalysisDataCollectorService, ContentMetricsCalculatorService],
-  exports: [AnalysisDataCollectorService, ContentMetricsCalculatorService],
+  providers: [
+    AnalysisDataCollectorService,
+    ContentMetricsCalculatorService,
+    ContentPerformanceAnalyzerService,
+  ],
+  exports: [
+    AnalysisDataCollectorService,
+    ContentMetricsCalculatorService,
+    ContentPerformanceAnalyzerService,
+  ],
 })
 export class AnalysisEngineModule {}
