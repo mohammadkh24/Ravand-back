@@ -4,10 +4,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 
-import { analysisRunMessages } from 'src/common/enums/messages.enum';
-import { socialPageMessages } from 'src/common/enums/messages.enum';
+import {
+  analysisRunMessages,
+  socialPageMessages,
+} from 'src/common/enums/messages.enum';
+
 import { AnalysisRun } from './entities/analysis-run.entity';
 import { AnalysisStatus } from './enums/analysis-status.enum';
 import { CreateAnalysisRunDto } from './dto/create-analysis-run.dto';
@@ -93,51 +96,72 @@ export class AnalysisRunService {
   }
 
   async markAsRunning(id: string) {
-    const analysisRun = await this.findAnalysisRunOrFail(id);
+    const result = await this.analysisRunRepository.update(
+      {
+        id,
+        status: AnalysisStatus.PENDING,
+      },
+      {
+        status: AnalysisStatus.RUNNING,
+        startedAt: new Date(),
+      },
+    );
 
-    if (analysisRun.status !== AnalysisStatus.PENDING) {
+    if (result.affected === 0) {
+      await this.findAnalysisRunOrFail(id);
+
       throw new BadRequestException(
         analysisRunMessages.ANALYSIS_RUN_ALREADY_STARTED,
       );
     }
 
-    analysisRun.status = AnalysisStatus.RUNNING;
-    analysisRun.startedAt = new Date();
-
-    return this.analysisRunRepository.save(analysisRun);
+    return this.findAnalysisRunOrFail(id);
   }
 
   async markAsCompleted(id: string) {
-    const analysisRun = await this.findAnalysisRunOrFail(id);
+    const result = await this.analysisRunRepository.update(
+      {
+        id,
+        status: AnalysisStatus.RUNNING,
+      },
+      {
+        status: AnalysisStatus.COMPLETED,
+        completedAt: new Date(),
+        errorMessage: null,
+      },
+    );
 
-    if (analysisRun.status !== AnalysisStatus.RUNNING) {
+    if (result.affected === 0) {
+      await this.findAnalysisRunOrFail(id);
+
       throw new BadRequestException(
         analysisRunMessages.ANALYSIS_RUN_CANNOT_COMPLETE,
       );
     }
 
-    analysisRun.status = AnalysisStatus.COMPLETED;
-    analysisRun.completedAt = new Date();
-    analysisRun.errorMessage = null;
-
-    return this.analysisRunRepository.save(analysisRun);
+    return this.findAnalysisRunOrFail(id);
   }
 
   async markAsFailed(id: string, errorMessage: string) {
-    const analysisRun = await this.findAnalysisRunOrFail(id);
+    const result = await this.analysisRunRepository.update(
+      {
+        id,
+        status: In([AnalysisStatus.PENDING, AnalysisStatus.RUNNING]),
+      },
+      {
+        status: AnalysisStatus.FAILED,
+        completedAt: new Date(),
+        errorMessage,
+      },
+    );
 
-    if (
-      analysisRun.status !== AnalysisStatus.PENDING &&
-      analysisRun.status !== AnalysisStatus.RUNNING
-    ) {
+    if (result.affected === 0) {
+      await this.findAnalysisRunOrFail(id);
+
       throw new BadRequestException(analysisRunMessages.ANALYSIS_RUN_FAILED);
     }
 
-    analysisRun.status = AnalysisStatus.FAILED;
-    analysisRun.completedAt = new Date();
-    analysisRun.errorMessage = errorMessage;
-
-    return this.analysisRunRepository.save(analysisRun);
+    return this.findAnalysisRunOrFail(id);
   }
 
   private async findAnalysisRunOrFail(id: string) {
