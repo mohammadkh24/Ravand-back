@@ -104,7 +104,10 @@ export class ContentPerformanceAnalyzerService {
       lowPerforming,
       contents: rankedContents,
       topContent: rankedContents[0] ?? null,
-      lowContent: rankedContents.at(-1) ?? null,
+      lowContent:
+        rankedContents.length > 1
+          ? rankedContents[rankedContents.length - 1]
+          : null,
     };
   }
 
