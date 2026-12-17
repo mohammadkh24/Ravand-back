@@ -1,3 +1,4 @@
+
 import { Injectable } from '@nestjs/common';
 
 import { AnalysisData } from '../interfaces/analysis-data.interface';
@@ -7,8 +8,6 @@ import {
 } from '../interfaces/calculated-metrics.interface';
 
 import { ContentType } from 'src/modules/content-item/enums/content-type.enum';
-
-import { PageSnapshot } from 'src/modules/page-snapshot/entities/page-snapshot.entity';
 
 @Injectable()
 export class ContentMetricsCalculatorService {
@@ -58,7 +57,9 @@ export class ContentMetricsCalculatorService {
     };
 
     const engagementRate =
-      totals.views > 0 ? this.round((interactions / totals.views) * 100) : null;
+      totals.views > 0
+        ? this.round((interactions / totals.views) * 100)
+        : null;
 
     return {
       content: {
@@ -156,9 +157,12 @@ export class ContentMetricsCalculatorService {
     };
   }
 
-  private calculateAverage(total: number, count: number): number {
+  private calculateAverage(
+    total: number,
+    count: number,
+  ): number | null {
     if (count === 0) {
-      return 0;
+      return null;
     }
 
     return this.round(total / count);

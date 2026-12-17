@@ -42,9 +42,9 @@ export class InsightGeneratorService {
 
     if (total === 0) {
       insights.push({
-        title: 'عدم انتشار محتوا در بازه تحلیل',
+        title: 'محتوایی برای تحلیل ثبت نشده است',
         description:
-          'در ۳۰ روز گذشته محتوایی برای این صفحه ثبت نشده است. انتشار منظم محتوا می‌تواند فرصت بیشتری برای بررسی عملکرد و شناخت مخاطبان فراهم کند.',
+          'در بازه ۳۰ روز گذشته محتوایی برای این صفحه در روند ثبت نشده است. ثبت اطلاعات محتواها امکان بررسی عملکرد و شناخت بهتر مسیر رشد را فراهم می‌کند.',
         category: InsightCategory.CONSISTENCY,
         severity: InsightSeverity.HIGH,
       });
@@ -206,9 +206,9 @@ export class InsightGeneratorService {
 
     if (followers === 0) {
       insights.push({
-        title: 'اطلاعات دنبال‌کنندگان ثبت نشده است',
+        title: 'تعداد دنبال‌کنندگان صفحه صفر است',
         description:
-          'تعداد دنبال‌کنندگان صفحه صفر ثبت شده است. اطلاعات صفحه را بررسی کنید تا تحلیل‌های مرتبط با رشد مخاطبان دقیق‌تر باشند.',
+          'در آخرین اطلاعات ثبت‌شده، تعداد دنبال‌کنندگان صفحه صفر بوده است. در صورت مغایرت، اطلاعات صفحه را بررسی کنید.',
         category: InsightCategory.AUDIENCE,
         severity: InsightSeverity.MEDIUM,
       });

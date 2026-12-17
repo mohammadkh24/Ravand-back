@@ -1,3 +1,4 @@
+
 import { Injectable } from '@nestjs/common';
 
 import { AnalysisData } from '../interfaces/analysis-data.interface';
@@ -34,8 +35,11 @@ export class ContentPerformanceAnalyzerService {
             : null;
 
         const viewsComparedToAverage =
+          averageViews !== null &&
           averageViews > 0
-            ? this.round(((snapshot.views - averageViews) / averageViews) * 100)
+            ? this.round(
+                ((snapshot.views - averageViews) / averageViews) * 100,
+              )
             : null;
 
         const engagementComparedToAverage =
@@ -114,12 +118,14 @@ export class ContentPerformanceAnalyzerService {
   private determinePerformanceLevel(
     views: number,
     engagementRate: number | null,
-    averageViews: number,
+    averageViews: number | null,
     averageEngagement: number | null,
   ): ContentPerformanceLevel {
     if (
+      averageViews === null ||
       averageViews <= 0 ||
       averageEngagement === null ||
+      averageEngagement <= 0 ||
       engagementRate === null
     ) {
       return ContentPerformanceLevel.AVERAGE;

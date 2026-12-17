@@ -1,4 +1,3 @@
-
 import { Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 
@@ -102,10 +101,7 @@ export class AnalysisEngineOrchestratorService {
           );
         }
 
-        await this.analysisRunService.markAsCompleted(
-          analysisRunId,
-          manager,
-        );
+        await this.analysisRunService.markAsCompleted(analysisRunId, manager);
       });
 
       return {
@@ -193,6 +189,20 @@ export class AnalysisEngineOrchestratorService {
         unit: 'interaction',
       },
       {
+        metricKey: 'posts_count',
+        value: metrics.content.posts,
+        unit: 'content',
+      },
+      {
+        metricKey: 'reels_count',
+        value: metrics.content.reels,
+        unit: 'content',
+      },
+    ];
+
+    // Average metrics
+    const averageMetrics = [
+      {
         metricKey: 'average_views',
         value: metrics.averages.views,
         unit: 'view',
@@ -212,17 +222,17 @@ export class AnalysisEngineOrchestratorService {
         value: metrics.averages.interactions,
         unit: 'interaction',
       },
-      {
-        metricKey: 'posts_count',
-        value: metrics.content.posts,
-        unit: 'content',
-      },
-      {
-        metricKey: 'reels_count',
-        value: metrics.content.reels,
-        unit: 'content',
-      },
     ];
+
+    for (const metric of averageMetrics) {
+      if (metric.value !== null) {
+        results.push({
+          metricKey: metric.metricKey,
+          value: metric.value,
+          unit: metric.unit,
+        });
+      }
+    }
 
     // Engagement rate
     if (metrics.engagement.rate !== null) {
@@ -290,6 +300,11 @@ export class AnalysisEngineOrchestratorService {
         unit: 'following',
       },
       {
+        metricKey: 'following_growth_rate',
+        value: metrics.growth.following.changeRate,
+        unit: '%',
+      },
+      {
         metricKey: 'posts_growth',
         value: metrics.growth.posts.change,
         unit: 'content',
@@ -305,9 +320,19 @@ export class AnalysisEngineOrchestratorService {
         unit: 'like',
       },
       {
+        metricKey: 'average_likes_growth_rate',
+        value: metrics.growth.averageLikes.changeRate,
+        unit: '%',
+      },
+      {
         metricKey: 'average_comments_growth',
         value: metrics.growth.averageComments.change,
         unit: 'comment',
+      },
+      {
+        metricKey: 'average_comments_growth_rate',
+        value: metrics.growth.averageComments.changeRate,
+        unit: '%',
       },
     ];
 

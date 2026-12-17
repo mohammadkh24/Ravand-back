@@ -37,7 +37,7 @@ export class RecommendationGeneratorService {
   ): void {
     const total = analysisData.contents.length;
 
-    if (total < 4) {
+    if (total > 0 && total < 4) {
       recommendations.push({
         title: 'ایجاد برنامه منظم انتشار محتوا',
         description:
@@ -195,7 +195,7 @@ export class RecommendationGeneratorService {
   ): void {
     const growth = metrics.growth.followers;
 
-    if (growth.changeRate === null) {
+    if (growth.change === null || growth.changeRate === null) {
       return;
     }
 
@@ -208,8 +208,8 @@ export class RecommendationGeneratorService {
       });
     } else if (growth.changeRate >= this.FOLLOWER_GROWTH_THRESHOLD) {
       recommendations.push({
-        title: 'تقویت الگوهای موفق جذب مخاطب',
-        description: `تعداد دنبال‌کنندگان صفحه ${growth.changeRate}٪ رشد داشته است. محتواهایی را که در این دوره به جذب مخاطب کمک کرده‌اند شناسایی کنید و موضوع، قالب و نحوه ارائه آن‌ها را در برنامه محتوایی آینده توسعه دهید.`,
+        title: 'بررسی عوامل همراه با رشد مخاطب',
+        description: `تعداد دنبال‌کنندگان صفحه ${growth.changeRate}٪ افزایش داشته است. عملکرد محتواهای منتشرشده در این دوره را بررسی کنید تا مشخص شود کدام موضوعات و قالب‌ها هم‌زمان با این رشد عملکرد بهتری داشته‌اند.`,
         category: RecommendationCategory.GROWTH,
         priority: RecommendationPriority.LOW,
       });
@@ -228,8 +228,8 @@ export class RecommendationGeneratorService {
 
     if (growth.change < 0) {
       recommendations.push({
-        title: 'حفظ استمرار انتشار محتوا',
-        description: `تعداد پست‌های صفحه نسبت به ثبت قبلی ${Math.abs(growth.change)} مورد کاهش داشته است. برنامه انتشار خود را بررسی کنید و یک روند منظم و متناسب با ظرفیت تولید محتوای خود در نظر بگیرید.`,
+        title: 'بررسی تغییرات تعداد محتوای صفحه',
+        description: `تعداد پست‌های صفحه نسبت به ثبت قبلی ${Math.abs(growth.change)} مورد کاهش داشته است. ابتدا اطلاعات ثبت‌شده و احتمال حذف محتوا را بررسی کنید و سپس در صورت نیاز برنامه انتشار خود را بازبینی کنید.`,
         category: RecommendationCategory.CONSISTENCY,
         priority: RecommendationPriority.MEDIUM,
       });
@@ -251,6 +251,7 @@ export class RecommendationGeneratorService {
     const growth = metrics.growth.averageLikes;
 
     if (
+      growth.change === null ||
       growth.changeRate === null ||
       Math.abs(growth.changeRate) < this.ENGAGEMENT_GROWTH_THRESHOLD
     ) {
@@ -281,6 +282,7 @@ export class RecommendationGeneratorService {
     const growth = metrics.growth.averageComments;
 
     if (
+      growth.change === null ||
       growth.changeRate === null ||
       Math.abs(growth.changeRate) < this.ENGAGEMENT_GROWTH_THRESHOLD
     ) {
