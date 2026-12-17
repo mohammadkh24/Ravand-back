@@ -1,10 +1,11 @@
+
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 
 import { recommendationMessages } from 'src/common/enums/messages.enum';
 import { AnalysisRun } from '../analysis-run/entities/analysis-run.entity';
@@ -26,8 +27,17 @@ export class RecommendationService {
   async createMany(
     analysisRunId: string,
     recommendations: CreateRecommendationDto[],
+    manager?: EntityManager,
   ) {
-    const analysisRun = await this.analysisRunRepository.findOne({
+    const analysisRunRepository = manager
+      ? manager.getRepository(AnalysisRun)
+      : this.analysisRunRepository;
+
+    const recommendationRepository = manager
+      ? manager.getRepository(Recommendation)
+      : this.recommendationRepository;
+
+    const analysisRun = await analysisRunRepository.findOne({
       where: { id: analysisRunId },
     });
 
@@ -48,14 +58,14 @@ export class RecommendationService {
     }
 
     const recommendationEntities = recommendations.map((recommendation) =>
-      this.recommendationRepository.create({
+      recommendationRepository.create({
         ...recommendation,
         priority: recommendation.priority ?? RecommendationPriority.MEDIUM,
         analysisRun,
       }),
     );
 
-    const savedRecommendations = await this.recommendationRepository.save(
+    const savedRecommendations = await recommendationRepository.save(
       recommendationEntities,
     );
 

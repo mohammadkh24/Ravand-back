@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { EntityManager, In, Repository } from 'typeorm';
 
 import {
   analysisRunMessages,
@@ -118,29 +118,45 @@ export class AnalysisRunService {
     return this.findAnalysisRunOrFail(id);
   }
 
-  async markAsCompleted(id: string) {
-    const result = await this.analysisRunRepository.update(
-      {
-        id,
-        status: AnalysisStatus.RUNNING,
-      },
-      {
-        status: AnalysisStatus.COMPLETED,
-        completedAt: new Date(),
-        errorMessage: null,
-      },
-    );
+  
+async markAsCompleted(id: string, manager?: EntityManager) {
+  const repository = manager
+    ? manager.getRepository(AnalysisRun)
+    : this.analysisRunRepository;
 
-    if (result.affected === 0) {
-      await this.findAnalysisRunOrFail(id);
+  const result = await repository.update(
+    {
+      id,
+      status: AnalysisStatus.RUNNING,
+    },
+    {
+      status: AnalysisStatus.COMPLETED,
+      completedAt: new Date(),
+      errorMessage: null,
+    },
+  );
 
-      throw new BadRequestException(
-        analysisRunMessages.ANALYSIS_RUN_CANNOT_COMPLETE,
+  if (result.affected === 0) {
+    const analysisRun = await repository.findOne({
+      where: { id },
+    });
+
+    if (!analysisRun) {
+      throw new NotFoundException(
+        analysisRunMessages.ANALYSIS_RUN_NOT_FOUND,
       );
     }
 
-    return this.findAnalysisRunOrFail(id);
+    throw new BadRequestException(
+      analysisRunMessages.ANALYSIS_RUN_CANNOT_COMPLETE,
+    );
   }
+
+  return repository.findOne({
+    where: { id },
+  });
+}
+
 
   async markAsFailed(id: string, errorMessage: string) {
     const result = await this.analysisRunRepository.update(

@@ -10,6 +10,9 @@ import { CreateRecommendationDto } from 'src/modules/recommendation/dto/create-r
 
 @Injectable()
 export class RecommendationGeneratorService {
+  private readonly FOLLOWER_GROWTH_THRESHOLD = 5;
+  private readonly ENGAGEMENT_GROWTH_THRESHOLD = 10;
+
   generate(
     analysisData: AnalysisData,
     metrics: CalculatedMetrics,
@@ -23,6 +26,7 @@ export class RecommendationGeneratorService {
     this.recommendContentOptimization(performance, recommendations);
     this.recommendDataCompletion(metrics, recommendations);
     this.recommendContentVolume(analysisData, recommendations);
+    this.recommendPageGrowth(metrics, recommendations);
 
     return recommendations;
   }
@@ -172,6 +176,130 @@ export class RecommendationGeneratorService {
           'برای ایجاد داده اولیه و شناخت بهتر عملکرد صفحه، با چند محتوای هدفمند و متناسب با حوزه فعالیت خود شروع کنید. ابتدا روی استمرار و کیفیت تمرکز کنید.',
         category: RecommendationCategory.CONTENT,
         priority: RecommendationPriority.CRITICAL,
+      });
+    }
+  }
+
+  private recommendPageGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    this.recommendFollowerGrowth(metrics, recommendations);
+    this.recommendPublishingGrowth(metrics, recommendations);
+    this.recommendEngagementGrowth(metrics, recommendations);
+  }
+
+  private recommendFollowerGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    const growth = metrics.growth.followers;
+
+    if (growth.changeRate === null) {
+      return;
+    }
+
+    if (growth.changeRate <= -this.FOLLOWER_GROWTH_THRESHOLD) {
+      recommendations.push({
+        title: 'بازبینی مسیر جذب دنبال‌کننده',
+        description: `تعداد دنبال‌کنندگان صفحه نسبت به ثبت قبلی ${Math.abs(growth.changeRate)}٪ کاهش داشته است. موضوع محتواهای اخیر، میزان ارتباط آن‌ها با مخاطب هدف و مسیر تبدیل بازدیدکننده به دنبال‌کننده را بررسی کنید.`,
+        category: RecommendationCategory.GROWTH,
+        priority: RecommendationPriority.HIGH,
+      });
+    } else if (growth.changeRate >= this.FOLLOWER_GROWTH_THRESHOLD) {
+      recommendations.push({
+        title: 'تقویت الگوهای موفق جذب مخاطب',
+        description: `تعداد دنبال‌کنندگان صفحه ${growth.changeRate}٪ رشد داشته است. محتواهایی را که در این دوره به جذب مخاطب کمک کرده‌اند شناسایی کنید و موضوع، قالب و نحوه ارائه آن‌ها را در برنامه محتوایی آینده توسعه دهید.`,
+        category: RecommendationCategory.GROWTH,
+        priority: RecommendationPriority.LOW,
+      });
+    }
+  }
+
+  private recommendPublishingGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    const growth = metrics.growth.posts;
+
+    if (growth.change === null) {
+      return;
+    }
+
+    if (growth.change < 0) {
+      recommendations.push({
+        title: 'حفظ استمرار انتشار محتوا',
+        description: `تعداد پست‌های صفحه نسبت به ثبت قبلی ${Math.abs(growth.change)} مورد کاهش داشته است. برنامه انتشار خود را بررسی کنید و یک روند منظم و متناسب با ظرفیت تولید محتوای خود در نظر بگیرید.`,
+        category: RecommendationCategory.CONSISTENCY,
+        priority: RecommendationPriority.MEDIUM,
+      });
+    }
+  }
+
+  private recommendEngagementGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    this.recommendAverageLikesGrowth(metrics, recommendations);
+    this.recommendAverageCommentsGrowth(metrics, recommendations);
+  }
+
+  private recommendAverageLikesGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    const growth = metrics.growth.averageLikes;
+
+    if (
+      growth.changeRate === null ||
+      Math.abs(growth.changeRate) < this.ENGAGEMENT_GROWTH_THRESHOLD
+    ) {
+      return;
+    }
+
+    if (growth.changeRate < 0) {
+      recommendations.push({
+        title: 'بهبود جذابیت محتوای منتشرشده',
+        description: `میانگین لایک محتواها ${Math.abs(growth.changeRate)}٪ کاهش داشته است. موضوعات، کیفیت ارائه و شروع محتواهای اخیر را با نمونه‌های موفق قبلی مقایسه کنید و عواملی را که باعث جلب توجه مخاطب می‌شوند بهبود دهید.`,
+        category: RecommendationCategory.ENGAGEMENT,
+        priority: RecommendationPriority.MEDIUM,
+      });
+    } else {
+      recommendations.push({
+        title: 'توسعه الگوهای محتوایی پربازخورد',
+        description: `میانگین لایک محتواها ${growth.changeRate}٪ افزایش داشته است. موضوعات و سبک ارائه محتواهایی را که بازخورد بهتری گرفته‌اند شناسایی کنید و از این الگوها در تولید محتوای جدید استفاده کنید.`,
+        category: RecommendationCategory.ENGAGEMENT,
+        priority: RecommendationPriority.LOW,
+      });
+    }
+  }
+
+  private recommendAverageCommentsGrowth(
+    metrics: CalculatedMetrics,
+    recommendations: CreateRecommendationDto[],
+  ): void {
+    const growth = metrics.growth.averageComments;
+
+    if (
+      growth.changeRate === null ||
+      Math.abs(growth.changeRate) < this.ENGAGEMENT_GROWTH_THRESHOLD
+    ) {
+      return;
+    }
+
+    if (growth.changeRate < 0) {
+      recommendations.push({
+        title: 'افزایش مشارکت مخاطبان در گفتگو',
+        description: `میانگین کامنت محتواها ${Math.abs(growth.changeRate)}٪ کاهش داشته است. در محتواهای آینده از سؤال‌های مشخص، موضوعات قابل بحث و دعوت به اشتراک‌گذاری تجربه استفاده کنید تا فرصت بیشتری برای گفتگو ایجاد شود.`,
+        category: RecommendationCategory.ENGAGEMENT,
+        priority: RecommendationPriority.MEDIUM,
+      });
+    } else {
+      recommendations.push({
+        title: 'تقویت محتوای گفتگو‌محور',
+        description: `میانگین کامنت محتواها ${growth.changeRate}٪ افزایش داشته است. موضوعات و شیوه‌هایی را که مخاطبان را به گفتگو ترغیب کرده‌اند شناسایی کنید و در محتواهای آینده توسعه دهید.`,
+        category: RecommendationCategory.ENGAGEMENT,
+        priority: RecommendationPriority.LOW,
       });
     }
   }

@@ -1,13 +1,22 @@
 import { Injectable } from '@nestjs/common';
 
 import { AnalysisData } from '../interfaces/analysis-data.interface';
-import { CalculatedMetrics } from '../interfaces/calculated-metrics.interface';
+import {
+  CalculatedMetrics,
+  GrowthMetric,
+} from '../interfaces/calculated-metrics.interface';
+
 import { ContentType } from 'src/modules/content-item/enums/content-type.enum';
+
+import { PageSnapshot } from 'src/modules/page-snapshot/entities/page-snapshot.entity';
 
 @Injectable()
 export class ContentMetricsCalculatorService {
   calculate(analysisData: AnalysisData): CalculatedMetrics {
-    const { contents, pageSnapshot } = analysisData;
+    const { contents, pageSnapshots } = analysisData;
+
+    const latestPageSnapshot = pageSnapshots[0] ?? null;
+    const previousPageSnapshot = pageSnapshots[1] ?? null;
 
     const measuredContents = contents.filter(
       (item) => item.metricSnapshot !== null,
@@ -76,12 +85,74 @@ export class ContentMetricsCalculatorService {
       },
 
       page: {
-        followersCount: pageSnapshot?.followersCount ?? null,
-        followingCount: pageSnapshot?.followingCount ?? null,
-        postsCount: pageSnapshot?.postsCount ?? null,
-        averageLikes: pageSnapshot?.averageLikes ?? null,
-        averageComments: pageSnapshot?.averageComments ?? null,
+        followersCount: latestPageSnapshot?.followersCount ?? null,
+        followingCount: latestPageSnapshot?.followingCount ?? null,
+        postsCount: latestPageSnapshot?.postsCount ?? null,
+        averageLikes: latestPageSnapshot?.averageLikes ?? null,
+        averageComments: latestPageSnapshot?.averageComments ?? null,
       },
+
+      growth: {
+        followers: this.calculateGrowth(
+          latestPageSnapshot?.followersCount ?? null,
+          previousPageSnapshot?.followersCount ?? null,
+        ),
+
+        following: this.calculateGrowth(
+          latestPageSnapshot?.followingCount ?? null,
+          previousPageSnapshot?.followingCount ?? null,
+        ),
+
+        posts: this.calculateGrowth(
+          latestPageSnapshot?.postsCount ?? null,
+          previousPageSnapshot?.postsCount ?? null,
+        ),
+
+        averageLikes: this.calculateGrowth(
+          latestPageSnapshot?.averageLikes ?? null,
+          previousPageSnapshot?.averageLikes ?? null,
+        ),
+
+        averageComments: this.calculateGrowth(
+          latestPageSnapshot?.averageComments ?? null,
+          previousPageSnapshot?.averageComments ?? null,
+        ),
+      },
+    };
+  }
+
+  private calculateGrowth(
+    current: number | null,
+    previous: number | null,
+  ): GrowthMetric {
+    if (current === null) {
+      return {
+        current: null,
+        previous,
+        change: null,
+        changeRate: null,
+      };
+    }
+
+    if (previous === null) {
+      return {
+        current,
+        previous: null,
+        change: null,
+        changeRate: null,
+      };
+    }
+
+    const change = current - previous;
+
+    const changeRate =
+      previous !== 0 ? this.round((change / previous) * 100) : null;
+
+    return {
+      current,
+      previous,
+      change,
+      changeRate,
     };
   }
 

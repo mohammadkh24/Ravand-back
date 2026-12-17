@@ -16,6 +16,6 @@ export interface AnalysisData {
     startDate: Date;
     endDate: Date;
   };
-  pageSnapshot: PageSnapshot | null;
+  pageSnapshots: PageSnapshot[];
   contents: AnalysisContentData[];
 }

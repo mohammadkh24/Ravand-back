@@ -16,6 +16,8 @@ import { ContentMetricsCalculatorService } from './calculators/content-metrics-c
 import { ContentPerformanceAnalyzerService } from './analyzers/content-performance-analyzer.service';
 import { InsightGeneratorService } from './generators/insight-generator.service';
 import { RecommendationGeneratorService } from './generators/recommendation-generator.service';
+import { RecommendationOptimizerService } from './optimizers/recommendation-optimizer.service';
+
 import { AnalysisEngineOrchestratorService } from './analysis-engine-orchestrator.service';
 import { AnalysisEngineController } from './analysis-engine.controller';
 
@@ -39,6 +41,7 @@ import { AnalysisEngineController } from './analysis-engine.controller';
     ContentPerformanceAnalyzerService,
     InsightGeneratorService,
     RecommendationGeneratorService,
+    RecommendationOptimizerService,
     AnalysisEngineOrchestratorService,
   ],
   exports: [
@@ -47,6 +50,7 @@ import { AnalysisEngineController } from './analysis-engine.controller';
     ContentPerformanceAnalyzerService,
     InsightGeneratorService,
     RecommendationGeneratorService,
+    RecommendationOptimizerService,
     AnalysisEngineOrchestratorService,
   ],
 })

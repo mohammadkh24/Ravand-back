@@ -1,4 +1,6 @@
+
 import { Injectable, Logger } from '@nestjs/common';
+import { DataSource } from 'typeorm';
 
 import { AnalysisRunService } from '../analysis-run/analysis-run.service';
 import { MetricResultService } from '../metric-result/metric-result.service';
@@ -21,6 +23,7 @@ export class AnalysisEngineOrchestratorService {
   private readonly logger = new Logger(AnalysisEngineOrchestratorService.name);
 
   constructor(
+    private readonly dataSource: DataSource,
     private readonly analysisRunService: AnalysisRunService,
     private readonly metricResultService: MetricResultService,
     private readonly insightService: InsightService,
@@ -75,24 +78,35 @@ export class AnalysisEngineOrchestratorService {
       // Build metric results
       const metricResults = this.buildMetricResults(metrics);
 
-      // Save metric results
-      await this.metricResultService.createMany(analysisRunId, metricResults);
-
-      // Save insights
-      if (insights.length > 0) {
-        await this.insightService.createMany(analysisRunId, insights);
-      }
-
-      // Save recommendations
-      if (recommendations.length > 0) {
-        await this.recommendationService.createMany(
+      // Save all outputs and complete analysis atomically
+      await this.dataSource.transaction(async (manager) => {
+        await this.metricResultService.createMany(
           analysisRunId,
-          recommendations,
+          metricResults,
+          manager,
         );
-      }
 
-      // Complete analysis
-      await this.analysisRunService.markAsCompleted(analysisRunId);
+        if (insights.length > 0) {
+          await this.insightService.createMany(
+            analysisRunId,
+            insights,
+            manager,
+          );
+        }
+
+        if (recommendations.length > 0) {
+          await this.recommendationService.createMany(
+            analysisRunId,
+            recommendations,
+            manager,
+          );
+        }
+
+        await this.analysisRunService.markAsCompleted(
+          analysisRunId,
+          manager,
+        );
+      });
 
       return {
         analysisRunId,
@@ -210,6 +224,7 @@ export class AnalysisEngineOrchestratorService {
       },
     ];
 
+    // Engagement rate
     if (metrics.engagement.rate !== null) {
       results.push({
         metricKey: 'engagement_rate',
@@ -218,44 +233,92 @@ export class AnalysisEngineOrchestratorService {
       });
     }
 
-    if (metrics.page.followersCount !== null) {
-      results.push({
+    // Current page metrics
+    const pageMetrics = [
+      {
         metricKey: 'followers_count',
         value: metrics.page.followersCount,
         unit: 'follower',
-      });
-    }
-
-    if (metrics.page.followingCount !== null) {
-      results.push({
+      },
+      {
         metricKey: 'following_count',
         value: metrics.page.followingCount,
         unit: 'following',
-      });
-    }
-
-    if (metrics.page.postsCount !== null) {
-      results.push({
+      },
+      {
         metricKey: 'page_posts_count',
         value: metrics.page.postsCount,
         unit: 'content',
-      });
-    }
-
-    if (metrics.page.averageLikes !== null) {
-      results.push({
+      },
+      {
         metricKey: 'page_average_likes',
         value: metrics.page.averageLikes,
         unit: 'like',
-      });
-    }
-
-    if (metrics.page.averageComments !== null) {
-      results.push({
+      },
+      {
         metricKey: 'page_average_comments',
         value: metrics.page.averageComments,
         unit: 'comment',
-      });
+      },
+    ];
+
+    for (const metric of pageMetrics) {
+      if (metric.value !== null) {
+        results.push({
+          metricKey: metric.metricKey,
+          value: metric.value,
+          unit: metric.unit,
+        });
+      }
+    }
+
+    // Page growth metrics
+    const growthMetrics = [
+      {
+        metricKey: 'followers_growth',
+        value: metrics.growth.followers.change,
+        unit: 'follower',
+      },
+      {
+        metricKey: 'followers_growth_rate',
+        value: metrics.growth.followers.changeRate,
+        unit: '%',
+      },
+      {
+        metricKey: 'following_growth',
+        value: metrics.growth.following.change,
+        unit: 'following',
+      },
+      {
+        metricKey: 'posts_growth',
+        value: metrics.growth.posts.change,
+        unit: 'content',
+      },
+      {
+        metricKey: 'posts_growth_rate',
+        value: metrics.growth.posts.changeRate,
+        unit: '%',
+      },
+      {
+        metricKey: 'average_likes_growth',
+        value: metrics.growth.averageLikes.change,
+        unit: 'like',
+      },
+      {
+        metricKey: 'average_comments_growth',
+        value: metrics.growth.averageComments.change,
+        unit: 'comment',
+      },
+    ];
+
+    for (const metric of growthMetrics) {
+      if (metric.value !== null) {
+        results.push({
+          metricKey: metric.metricKey,
+          value: metric.value,
+          unit: metric.unit,
+        });
+      }
     }
 
     return results;

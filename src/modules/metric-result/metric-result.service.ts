@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { EntityManager, In, Repository } from 'typeorm';
 
 import {
   analysisRunMessages,
@@ -25,8 +25,20 @@ export class MetricResultService {
     private readonly analysisRunRepository: Repository<AnalysisRun>,
   ) {}
 
-  async createMany(analysisRunId: string, results: CreateMetricResultDto[]) {
-    const analysisRun = await this.analysisRunRepository.findOne({
+  async createMany(
+    analysisRunId: string,
+    results: CreateMetricResultDto[],
+    manager?: EntityManager,
+  ) {
+    const analysisRunRepository = manager
+      ? manager.getRepository(AnalysisRun)
+      : this.analysisRunRepository;
+
+    const metricResultRepository = manager
+      ? manager.getRepository(MetricResult)
+      : this.metricResultRepository;
+
+    const analysisRun = await analysisRunRepository.findOne({
       where: { id: analysisRunId },
     });
 
@@ -52,7 +64,7 @@ export class MetricResultService {
       );
     }
 
-    const existingResults = await this.metricResultRepository.find({
+    const existingResults = await metricResultRepository.find({
       where: {
         analysisRun: { id: analysisRunId },
         metricKey: In(metricKeys),
@@ -69,7 +81,7 @@ export class MetricResultService {
     }
 
     const metricResults = results.map((result) =>
-      this.metricResultRepository.create({
+      metricResultRepository.create({
         metricKey: result.metricKey,
         value: result.value,
         unit: result.unit ?? null,
@@ -77,7 +89,7 @@ export class MetricResultService {
       }),
     );
 
-    const savedResults = await this.metricResultRepository.save(metricResults);
+    const savedResults = await metricResultRepository.save(metricResults);
 
     return {
       message: metricResultMessages.METRIC_RESULTS_CREATED,

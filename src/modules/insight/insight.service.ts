@@ -1,10 +1,11 @@
+
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 
 import { insightMessages } from 'src/common/enums/messages.enum';
 import { AnalysisRun } from '../analysis-run/entities/analysis-run.entity';
@@ -22,8 +23,20 @@ export class InsightService {
     private readonly analysisRunRepository: Repository<AnalysisRun>,
   ) {}
 
-  async createMany(analysisRunId: string, insights: CreateInsightDto[]) {
-    const analysisRun = await this.analysisRunRepository.findOne({
+  async createMany(
+    analysisRunId: string,
+    insights: CreateInsightDto[],
+    manager?: EntityManager,
+  ) {
+    const analysisRunRepository = manager
+      ? manager.getRepository(AnalysisRun)
+      : this.analysisRunRepository;
+
+    const insightRepository = manager
+      ? manager.getRepository(Insight)
+      : this.insightRepository;
+
+    const analysisRun = await analysisRunRepository.findOne({
       where: { id: analysisRunId },
     });
 
@@ -40,14 +53,14 @@ export class InsightService {
     }
 
     const insightEntities = insights.map((insight) =>
-      this.insightRepository.create({
+      insightRepository.create({
         ...insight,
         severity: insight.severity ?? undefined,
         analysisRun,
       }),
     );
 
-    const savedInsights = await this.insightRepository.save(insightEntities);
+    const savedInsights = await insightRepository.save(insightEntities);
 
     return {
       message: insightMessages.INSIGHTS_CREATED,
